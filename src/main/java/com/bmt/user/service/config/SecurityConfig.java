@@ -50,8 +50,9 @@ public class SecurityConfig {
                                 "/swagger-ui.html").permitAll() // open APIs
                         .anyRequest().authenticated() // all others require JWT
                 )
+                //.oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults())); // ✅ non-deprecated
                 // register your filter before UsernamePasswordAuthenticationFilter
-                .addFilterBefore(jwtAuthenticationFilter, SecurityContextHolderFilter.class);
+                .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
