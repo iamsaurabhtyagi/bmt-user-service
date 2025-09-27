@@ -1,20 +1,20 @@
 package com.bmt.user.service.security;
 
+import com.common.security.UserContext;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.SignatureException;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
 import java.util.Date;
+import java.util.Map;
+import java.util.UUID;
 
-/*@Component
-public class JwtUtil {
-    private static final String SECRET_KEY = "your-secret-key-saurabh-kumar-tyagi-140288";
-    private static final long EXPIRATION_TIME = 1000 * 60 * 60; // 1 hour
-}*/
 @Component
 public class JwtUtil {
 
@@ -59,6 +59,20 @@ public class JwtUtil {
 
     public boolean validateToken(String token) {
         return !isTokenExpired(token);
+    }
+
+    public UserContext getUserDetails() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Map<String, Object> claims = (Map<String, Object>) auth.getPrincipal();
+
+        UserContext userContext = new UserContext();
+        userContext.setUsername((String) claims.get("username"));
+        userContext.setUserId(UUID.fromString((String) claims.get("userId")));
+        userContext.setUserType((String) claims.get("userType"));
+        userContext.setUserCategory((String) claims.get("userCategory"));
+        userContext.setActive((Boolean) claims.get("active"));
+
+        return userContext;
     }
 }
 
