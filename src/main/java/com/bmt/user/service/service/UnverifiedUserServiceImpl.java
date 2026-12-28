@@ -147,7 +147,7 @@ public class UnverifiedUserServiceImpl implements UnverifiedUserService {
     @Override
     public UnverifiedUser findUnverifiedUserByEmailOrPhone(String email, String phone) {
         return unverifiedUserDao.findByEmailOrPhone(email, phone)
-                .orElseThrow(() -> {throw new RuntimeException("Invalid User");});
+                .orElseThrow(() -> new RuntimeException("Invalid User"));
     }
 
     @Override
