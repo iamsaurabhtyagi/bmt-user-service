@@ -1,5 +1,6 @@
 package com.bmt.user.service.controller.converter;
 
+import com.bmt.user.service.view.response.UnverifiedUserResponse;
 import com.common.model.user.OtpToken;
 import com.common.model.user.UnverifiedUser;
 import com.common.model.user.UserLoginUpdateDetails;
@@ -29,8 +30,15 @@ public class UnverifiedUserConverter {
         return unverifiedUser;
     }
 
-    public static void entityToResponseUnverifiedUser(UnverifiedUser unverifiedUser) {
+    public static UnverifiedUserResponse entityToResponseUnverifiedUser(UnverifiedUser unverifiedUser) {
+        UnverifiedUserResponse response = new UnverifiedUserResponse();
 
+        response.setUsername(unverifiedUser.getUsername());
+        response.setEmail(unverifiedUser.getEmail());
+        response.setPhone(unverifiedUser.getPhone());
+        response.setUserType(unverifiedUser.getUserType());
+
+        return response;
     }
 
     public static UnverifiedUser requestToEntityToResendOtp(OTPRequest otpRequest) {

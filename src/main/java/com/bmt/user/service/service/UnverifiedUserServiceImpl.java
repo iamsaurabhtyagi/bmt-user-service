@@ -1,5 +1,6 @@
 package com.bmt.user.service.service;
 
+import com.bmt.user.service.view.response.UnverifiedUserResponse;
 import com.common.exception.UserAlreadyRegisteredException;
 import com.common.model.user.*;
 import com.bmt.user.service.controller.converter.UnverifiedUserConverter;
@@ -9,6 +10,8 @@ import com.bmt.user.service.view.request.OTPRequest;
 import com.bmt.user.service.view.request.UserRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -145,6 +148,12 @@ public class UnverifiedUserServiceImpl implements UnverifiedUserService {
     public UnverifiedUser findUnverifiedUserByEmailOrPhone(String email, String phone) {
         return unverifiedUserDao.findByEmailOrPhone(email, phone)
                 .orElseThrow(() -> {throw new RuntimeException("Invalid User");});
+    }
+
+    @Override
+    public Page<UnverifiedUserResponse> getAllUnverifiedUser(int page, int size) {
+        Page<UnverifiedUser> users = unverifiedUserDao.findAll(PageRequest.of(page, size));
+        return users.map(UnverifiedUserConverter::entityToResponseUnverifiedUser);
     }
 
     private OtpToken getOtpDataForOtpToken() {

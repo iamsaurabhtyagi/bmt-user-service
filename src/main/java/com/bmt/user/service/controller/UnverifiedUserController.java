@@ -3,8 +3,13 @@ package com.bmt.user.service.controller;
 import com.bmt.user.service.service.UnverifiedUserService;
 import com.bmt.user.service.view.request.OTPRequest;
 import com.bmt.user.service.view.request.UserRequest;
+import com.bmt.user.service.view.response.UnverifiedUserResponse;
+import com.bmt.user.service.view.response.UserResponse;
 import com.common.response.ApiResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/v1/user")
+@RequestMapping("/v1/unverified")
 public class UnverifiedUserController {
     private final UnverifiedUserService unverifiedUserService;
 
@@ -42,5 +47,13 @@ public class UnverifiedUserController {
     public ResponseEntity<ApiResponse<String>> updateEmail(@PathVariable UUID id, @RequestBody UserRequest request) {
         String response = unverifiedUserService.updateUserEmail(id, request);
         return ResponseEntity.ok(ApiResponse.success("Update Email", response));
+    }
+
+    @GetMapping(value = "/users")
+    public ResponseEntity<ApiResponse<Page<UnverifiedUserResponse>>> getAllUnverifiedUser(@RequestParam(defaultValue = "0") @Min(0) int page,
+                                                                                @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+
+        Page<UnverifiedUserResponse> response = unverifiedUserService.getAllUnverifiedUser(page, size);
+        return ResponseEntity.ok(ApiResponse.success("Unverified Users", response));
     }
 }

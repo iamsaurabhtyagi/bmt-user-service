@@ -6,6 +6,7 @@ import com.bmt.user.service.view.request.OTPRequest;
 import com.bmt.user.service.view.request.UserRequest;
 import com.bmt.user.service.view.response.AuthResponse;
 import com.bmt.user.service.view.response.UserResponse;
+import org.springframework.data.domain.Page;
 
 import java.util.Date;
 import java.util.List;
@@ -33,7 +34,7 @@ public interface UserService {
 
     UserResponse getUserByEmailOrPhoneOrUsername(UserRequest userRequest);
 
-    List<UserResponse> getAll();
+    Page<UserResponse> getAll(int page, int size);
 
     List<UserResponse> getAllByStatus(UserRequest userRequest);
 

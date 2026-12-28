@@ -9,7 +9,10 @@ import com.bmt.user.service.view.response.AuthResponse;
 import com.bmt.user.service.view.response.UserResponse;
 import com.common.response.ApiResponse;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +21,7 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/v1/user")
+@RequestMapping("/v1/users")
 public class UserController {
 
     private final UserService userService;
@@ -65,9 +68,10 @@ public class UserController {
     }
 
     @GetMapping(value = "/all", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<ApiResponse<List<UserResponse>>> getAll() {
-        List<UserResponse> responseList = userService.getAll();
-        return ResponseEntity.ok(ApiResponse.success("User Details", responseList));
+    public ResponseEntity<ApiResponse<Page<UserResponse>>> getAll(@RequestParam(defaultValue = "0") @Min(0) int page,
+                                                                  @RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+        Page<UserResponse> response = userService.getAll(page, size);
+        return ResponseEntity.ok(ApiResponse.success("User Details", response));
     }
 
     @DeleteMapping(value = "/{id}")

@@ -15,6 +15,9 @@ import com.bmt.user.service.view.request.UserRequest;
 import com.bmt.user.service.view.response.AuthResponse;
 import com.bmt.user.service.view.response.UserResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -176,11 +179,11 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<UserResponse> getAll() {
-        List<User> users = userDao.findAll();
-        return users.stream()
-                .map(UserConverter::entityToResponse)
-                .collect(Collectors.toList());
+    public Page<UserResponse> getAll(int page, int size) {
+        Page<User> users = userDao.findAll(PageRequest.of(page, size));
+
+        // convert Page<User> to Page<UserResponse>
+        return users.map(UserConverter::entityToResponse);
     }
 
     @Override

@@ -1,8 +1,10 @@
 package com.bmt.user.service.service;
 
+import com.bmt.user.service.view.response.UnverifiedUserResponse;
 import com.common.model.user.UnverifiedUser;
 import com.bmt.user.service.view.request.OTPRequest;
 import com.bmt.user.service.view.request.UserRequest;
+import org.springframework.data.domain.Page;
 
 import java.util.UUID;
 
@@ -48,5 +50,7 @@ public interface UnverifiedUserService {
      *
      * */
     UnverifiedUser findUnverifiedUserByEmailOrPhone(String email, String phone);
+
+    Page<UnverifiedUserResponse> getAllUnverifiedUser(int page, int size);
 
 }
