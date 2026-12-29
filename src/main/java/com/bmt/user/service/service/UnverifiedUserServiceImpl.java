@@ -88,7 +88,7 @@ public class UnverifiedUserServiceImpl implements UnverifiedUserService {
     @Override
     public String updateUserMobile(UUID userId, UserRequest request) {
         UnverifiedUser unverifiedUser = unverifiedUserDao.findByUserId(userId)
-                .orElseThrow(() -> {throw new RuntimeException("Invalid User");});
+                .orElseThrow(() -> new RuntimeException("Invalid User"));
 
         UserLoginUpdateDetails userLoginUpdateDetails = UnverifiedUserConverter.requestToEntityForUserLoginUpdateRequest(request);
 
@@ -115,7 +115,7 @@ public class UnverifiedUserServiceImpl implements UnverifiedUserService {
     @Override
     public String updateUserEmail(UUID userId, UserRequest request) {
         UnverifiedUser unverifiedUser = unverifiedUserDao.findByUserId(userId)
-                .orElseThrow(() -> {throw new RuntimeException("Invalid User");});
+                .orElseThrow(() -> new RuntimeException("Invalid User"));
 
         UserLoginUpdateDetails userLoginUpdateDetails = UnverifiedUserConverter.requestToEntityForUserLoginUpdateRequest(request);
 
@@ -168,7 +168,7 @@ public class UnverifiedUserServiceImpl implements UnverifiedUserService {
 
     private UnverifiedUser getUnverifiedUser(String email, String phone) {
         return unverifiedUserDao.findByEmailOrPhone(email, phone)
-                .orElseThrow(() -> {throw new RuntimeException("Invalid User");});
+                .orElseThrow(() -> new RuntimeException("Invalid User"));
     }
 
     private void invalidateNotUsedToken(List<OtpToken> otpTokens) {
